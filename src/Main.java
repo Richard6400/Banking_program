@@ -6,9 +6,9 @@ public class Main {
 
     public static void main(String[] args) {
 
-        double balance = 0;
-        boolean isRunning = true;
-        int choice;
+        double balance = 0;                                                 // initial balance
+        boolean isRunning = true;                                           // boolean variable for the while loop
+        int choice;                                                         // integer variable for the options
 
         while (isRunning) {
             System.out.println("**************************");
@@ -20,14 +20,14 @@ public class Main {
             System.out.println("4. EXIT");
             System.out.println("**************************");
 
-            System.out.print("Enter your choice (1-4): ");
+            System.out.print("Enter your choice (1-4): ");                  // entering the choice
             choice = scanner.nextInt();
 
-            switch (choice) {
-                case 1 -> showBalance(balance);
-                case 2 -> balance = balance + deposit();
-                case 3 -> balance = balance - withdraw(balance);
-                case 4 -> isRunning = false;
+            switch (choice) {                                               // examination of the choice
+                case 1 -> showBalance(balance);                             // showing balance
+                case 2 -> balance = balance + deposit();                    // adding money to the account
+                case 3 -> balance = balance - withdraw(balance);            // withdrawing money from the account
+                case 4 -> isRunning = false;                                // exiting the while loop
                 default -> System.out.println("Invalid choice");
             }
         }
@@ -38,19 +38,19 @@ public class Main {
         scanner.close();
     }
 
-    static void showBalance(double balance) {
+    static void showBalance(double balance) {                               // method for showing the balance
         System.out.println("**************************");
-        System.out.printf("$%.2f\n", balance);
+        System.out.printf("$%.2f\n", balance);                              // format how the balance is shown
     }
 
-    static double deposit() {
+    static double deposit() {                                               // method for deposit
 
         double amount;
 
         System.out.println("Enter amount to deposit: ");
         amount = scanner.nextDouble();
 
-        if (amount < 0) {
+        if (amount < 0) {                                                   // checking if the amount is positive
             System.out.println("The amount cannot be negative.\n");
             return 0;
 
@@ -59,17 +59,17 @@ public class Main {
         }
     }
 
-    static double withdraw(double balance) {
+    static double withdraw(double balance) {                                // method for withdrawing the money
 
         double amount;
         System.out.print("Enter amount to withdraw: ");
         amount = scanner.nextDouble();
 
-        if (amount > balance) {
+        if (amount > balance) {                                             // checking if there is enough money to withdraw
             System.out.println("INSUFFICIENT FUNDS\n");
             return 0;
 
-        } else if (amount < 0) {
+        } else if (amount < 0) {                                            // or if the balance is even positive
             System.out.println("The amount cannot be negative.\n");
             return 0;
 
